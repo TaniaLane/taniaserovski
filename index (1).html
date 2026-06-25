@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tania Serovski — Food Safety & Quality Consulting</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #1a2744;
+    --navy-mid: #243259;
+    --navy-light: #2e3f6e;
+    --gold: #c8973a;
+    --gold-light: #e8b55a;
+    --cream: #faf8f4;
+    --warm-white: #ffffff;
+    --text-dark: #1a2744;
+    --text-mid: #4a5568;
+    --text-light: #718096;
+    --border: rgba(26,39,68,0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--text-dark);
+    background: var(--cream);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(26,39,68,0.97);
+    backdrop-filter: blur(8px);
+    padding: 0 2rem;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: #fff;
+    letter-spacing: 0.02em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold-light); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    padding: 7rem 2rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,151,58,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .hero-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    line-height: 1.15;
+    color: #fff;
+    margin-bottom: 2rem;
+    max-width: 800px;
+  }
+
+  .hero-headline em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.72);
+    max-width: 580px;
+    line-height: 1.75;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+
+  .hero-cta {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy);
+    padding: 0.9rem 2.2rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .hero-cta:hover {
+    background: var(--gold-light);
+    transform: translateY(-1px);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 4rem;
+    padding-top: 3rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    flex-wrap: wrap;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: var(--gold-light);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* SECTION BASE */
+  section {
+    padding: 6rem 2rem;
+  }
+
+  .section-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .section-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    line-height: 1.2;
+    color: var(--navy);
+    margin-bottom: 1.5rem;
+  }
+
+  /* PHILOSOPHY */
+  .philosophy {
+    background: var(--warm-white);
+  }
+
+  .philosophy-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+    margin-top: 3rem;
+  }
+
+  .philosophy-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    line-height: 1.5;
+    color: var(--navy);
+    font-style: italic;
+    padding-left: 1.5rem;
+    border-left: 3px solid var(--gold);
+    margin-bottom: 2rem;
+  }
+
+  .philosophy-body {
+    color: var(--text-mid);
+    line-height: 1.8;
+    margin-bottom: 1.2rem;
+  }
+
+  .philosophy-highlight {
+    background: var(--navy);
+    color: #fff;
+    padding: 2rem 2.5rem;
+    border-radius: 4px;
+  }
+
+  .philosophy-highlight p {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.85);
+  }
+
+  .philosophy-highlight strong {
+    color: var(--gold-light);
+    font-weight: 600;
+  }
+
+  /* ABOUT */
+  .about {
+    background: var(--cream);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 5rem;
+    align-items: start;
+    margin-top: 3rem;
+  }
+
+  .about-body {
+    color: var(--text-mid);
+    line-height: 1.8;
+    margin-bottom: 1.2rem;
+  }
+
+  .about-body strong {
+    color: var(--navy);
+    font-weight: 600;
+  }
+
+  .about-sign {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--navy);
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .credentials {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .credential-item {
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--warm-white);
+  }
+
+  .credential-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.3rem;
+  }
+
+  .credential-text {
+    font-size: 0.9rem;
+    color: var(--text-mid);
+    line-height: 1.5;
+  }
+
+  /* SERVICES */
+  .services {
+    background: var(--navy);
+  }
+
+  .services .section-title { color: #fff; }
+
+  .services-intro {
+    color: rgba(255,255,255,0.65);
+    max-width: 600px;
+    margin-bottom: 3rem;
+    font-size: 1.05rem;
+    line-height: 1.75;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .service-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 4px;
+    padding: 2rem;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .service-card:hover {
+    border-color: var(--gold);
+    background: rgba(200,151,58,0.06);
+  }
+
+  .service-icon {
+    width: 36px;
+    height: 36px;
+    margin-bottom: 1.25rem;
+    opacity: 0.9;
+  }
+
+  .service-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: #fff;
+    margin-bottom: 0.75rem;
+  }
+
+  .service-desc {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.58);
+    line-height: 1.7;
+  }
+
+  /* WHO */
+  .who {
+    background: var(--warm-white);
+  }
+
+  .who-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    margin-top: 3rem;
+  }
+
+  .who-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .who-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    color: var(--text-mid);
+    line-height: 1.6;
+  }
+
+  .who-list li::before {
+    content: '';
+    display: block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    margin-top: 0.55rem;
+    flex-shrink: 0;
+  }
+
+  .who-statement {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    line-height: 1.4;
+    color: var(--navy);
+    font-style: italic;
+  }
+
+  /* CONTACT */
+  .contact {
+    background: var(--cream);
+    border-top: 1px solid var(--border);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    margin-top: 3rem;
+  }
+
+  .contact-body {
+    color: var(--text-mid);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+
+  .contact-detail {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+    color: var(--text-mid);
+  }
+
+  .contact-detail a {
+    color: var(--navy);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  .contact-detail a:hover { color: var(--gold); }
+
+  .contact-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .form-group label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-mid);
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    color: var(--text-dark);
+    background: var(--warm-white);
+    transition: border-color 0.2s;
+    outline: none;
+    width: 100%;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    border-color: var(--navy);
+  }
+
+  .form-group textarea { resize: vertical; min-height: 120px; }
+
+  .form-submit {
+    background: var(--navy);
+    color: #fff;
+    border: none;
+    padding: 1rem 2rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background 0.2s;
+    align-self: flex-start;
+  }
+
+  .form-submit:hover { background: var(--navy-light); }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy);
+    padding: 2.5rem 2rem;
+    text-align: center;
+  }
+
+  .footer-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-note {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.3);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .philosophy-grid,
+    .about-grid,
+    .who-grid,
+    .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-stats { gap: 2rem; }
+    .nav-links { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-name">Tania Serovski</span>
+  <ul class="nav-links">
+    <li><a href="#philosophy">Approach</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <p class="hero-eyebrow">Food Safety &amp; Quality Consulting — Sydney, Australia</p>
+    <h1 class="hero-headline">
+      The solution is only<br>
+      <em>half the work.</em>
+    </h1>
+    <p class="hero-sub">
+      Anyone can tell you what needs to change. Making that change stick — embedded in your people, your systems, your culture — that's where most consultants disappear. I don't.
+    </p>
+    <a href="#contact" class="hero-cta">Start a conversation</a>
+
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">30+</div>
+        <div class="stat-label">Years in food industry</div>
+      </div>
+      <div>
+        <div class="stat-num">ASPAC</div>
+        <div class="stat-label">Export compliance reach</div>
+      </div>
+      <div>
+        <div class="stat-num">End&#8209;to&#8209;end</div>
+        <div class="stat-label">From greenfield to audit-ready</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section class="philosophy" id="philosophy">
+  <div class="section-inner">
+    <p class="section-eyebrow">The approach</p>
+    <h2 class="section-title">Compliance isn't the constraint.<br>It's the architecture.</h2>
+
+    <div class="philosophy-grid">
+      <div>
+        <p class="philosophy-quote">
+          "Innovation with the intent to implement successfully encompasses the technicolour spectrum of potential from the beginning."
+        </p>
+        <p class="philosophy-body">
+          Does your innovation team bristle when QA gets involved in the creative phase? It's one of the most common — and most costly — tensions in food manufacturing. Compliance gets treated as a constraint, something to deal with after the brief is met.
+        </p>
+        <p class="philosophy-body">
+          It shouldn't work that way. When food safety thinking is built into the process from the start, you spend less time fixing problems at the boundary — and more time building something that actually works.
+        </p>
+        <p class="philosophy-body">
+          The grey process holds ideas back, fettered by late attempted amendments, rising costs, and compromise. The technicolour process builds stakeholder needs in from day one, solves boundary challenges with the right expertise, and arrives at implementation ready — not just theoretically correct.
+        </p>
+      </div>
+
+      <div class="philosophy-highlight">
+        <p>
+          <strong>The part most consultants skip</strong> is what happens after the recommendation. A report that sits in a folder changes nothing. What changes things is the training, the capability building, the HACCP systems updated, the teams who understand why — not just what.
+        </p>
+        <br>
+        <p>
+          My work isn't finished when the technical answer is found. It's finished when the business can run it without me.
+        </p>
+        <br>
+        <p style="color: rgba(255,255,255,0.5); font-size: 0.875rem;">
+          That's the difference between a recommendation and a result.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-inner">
+    <p class="section-eyebrow">Background</p>
+    <h2 class="section-title">Thirty years from chicken farm to C-suite.</h2>
+
+    <div class="about-grid">
+      <div>
+        <p class="about-body">
+          I grew up on a chicken farm. Food wasn't abstract — it was work, and it mattered. That grounding never left.
+        </p>
+        <p class="about-body">
+          I'm a microbiologist by training, and I cut my teeth at Nestlé in HACCP and food safety before moving into consulting roles supporting ASPAC food exporters. The last twenty years have been in food manufacturing — across retail standards, meal preparation, confectionery, food ingredients and protein production, raw and cook-chill.
+        </p>
+        <p class="about-body">
+          My wheelhouse is developing and implementing <strong>risk management strategies</strong> in greenfield sites and uplifting management systems through framework renovation and skills and capability improvement. I've managed and audited NATA labs. I have deep experience in <strong>Modern Slavery management and reporting</strong> and building ethical trade programmes for businesses operating in Australia and internationally.
+        </p>
+        <p class="about-body">
+          My passion is modular competency-based training — not a workshop you forget on Monday morning, but embedded capability built alongside a continuous improvement culture using a DMAIC approach. The kind of ecosystem that motivates people, builds stronger teams, and keeps improving itself long after I've left the building.
+        </p>
+        <p class="about-body">
+          Quality culture starts at the C-suite. Providing the right tools to communicate effective messaging upward is as much a part of my work as the systems I build downward. Inclusivity from all stakeholders creates strategies that people actually follow.
+        </p>
+        <p class="about-sign">
+          Most of all — I hope today is a great day for each of us.
+        </p>
+      </div>
+
+      <div class="credentials">
+        <div class="credential-item">
+          <div class="credential-label">Foundation</div>
+          <div class="credential-text">Medical microbiology. HACCP and food safety at Nestlé.</div>
+        </div>
+        <div class="credential-item">
+          <div class="credential-label">Industry reach</div>
+          <div class="credential-text">Retail, confectionery, ingredients, protein, meal prep. ASPAC export compliance consulting.</div>
+        </div>
+        <div class="credential-item">
+          <div class="credential-label">Systems</div>
+          <div class="credential-text">Greenfield sites, management system uplift, NATA lab management and audit.</div>
+        </div>
+        <div class="credential-item">
+          <div class="credential-label">Ethical trade</div>
+          <div class="credential-text">Modern Slavery management and reporting. Vendor assurance programmes for Australian and international operations.</div>
+        </div>
+        <div class="credential-item">
+          <div class="credential-label">Engagement model</div>
+          <div class="credential-text">Contract, part-time and short-term ad hoc. Gaps, technical projects, capability deficits.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-inner">
+    <p class="section-eyebrow" style="color: var(--gold);">What I do</p>
+    <h2 class="section-title">Where I can help</h2>
+    <p class="services-intro">
+      Available for contract, part-time and short-term engagements. If you have a gap, a project, or a system that isn't working the way it should — let's talk.
+    </p>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 36 36" fill="none">
+          <rect x="4" y="4" width="28" height="28" rx="2" stroke="var(--gold)" stroke-width="1.5"/>
+          <path d="M10 18h16M10 13h10M10 23h13" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <h3 class="service-title">Food Safety Systems</h3>
+        <p class="service-desc">HACCP development and uplift. Management system renovation. Greenfield site builds. Audit preparation and gap closure.</p>
+      </div>
+
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 36 36" fill="none">
+          <circle cx="18" cy="18" r="12" stroke="var(--gold)" stroke-width="1.5"/>
+          <path d="M18 10v8l5 3" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <h3 class="service-title">Shelf Life &amp; Technical Projects</h3>
+        <p class="service-desc">Shelf life extension programmes. Accelerated and ambient testing methodology. Clean label reformulation. Product and process troubleshooting.</p>
+      </div>
+
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 36 36" fill="none">
+          <path d="M8 28V16l10-8 10 8v12" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="13" y="20" width="10" height="8" rx="1" stroke="var(--gold)" stroke-width="1.5"/>
+        </svg>
+        <h3 class="service-title">Learning &amp; Development</h3>
+        <p class="service-desc">Modular competency-based training programmes. DMAIC continuous improvement culture. Capability uplift that embeds rather than evaporates.</p>
+      </div>
+
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 36 36" fill="none">
+          <path d="M6 12h24M6 18h16M6 24h20" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="28" cy="24" r="4" fill="none" stroke="var(--gold)" stroke-width="1.5"/>
+          <path d="M26.5 24l1 1 2-2" stroke="var(--gold)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h3 class="service-title">Vendor Assurance</h3>
+        <p class="service-desc">Supplier approval frameworks. Ethical trade programmes. Modern Slavery management and reporting. Domestic and international supplier assessment.</p>
+      </div>
+
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 36 36" fill="none">
+          <path d="M18 6L6 12v12l12 6 12-6V12L18 6z" stroke="var(--gold)" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M18 6v24M6 12l12 6 12-6" stroke="var(--gold)" stroke-width="1.5" stroke-linejoin="round"/>
+        </svg>
+        <h3 class="service-title">Innovation Support</h3>
+        <p class="service-desc">QA embedded in the creative phase. Compliance built in, not bolted on. Export and regulatory requirements mapped from the start, not discovered at the finish.</p>
+      </div>
+
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 36 36" fill="none">
+          <path d="M10 8h16a2 2 0 012 2v4H8v-4a2 2 0 012-2z" stroke="var(--gold)" stroke-width="1.5"/>
+          <rect x="8" y="14" width="20" height="14" rx="1" stroke="var(--gold)" stroke-width="1.5"/>
+          <path d="M14 20h8M14 24h5" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <h3 class="service-title">Step-in &amp; Interim QA</h3>
+        <p class="service-desc">Bridge capability gaps. Cover key roles during transitions. Provide senior QA leadership while you find the right permanent fit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO -->
+<section class="who" id="who">
+  <div class="section-inner">
+    <p class="section-eyebrow">Who I work with</p>
+    <h2 class="section-title">The right fit</h2>
+
+    <div class="who-grid">
+      <ul class="who-list">
+        <li>Small to mid-size food manufacturers who need senior QA expertise without a permanent headcount</li>
+        <li>Export-focused businesses navigating international food safety and compliance requirements</li>
+        <li>Innovation teams who want QA as a strategic partner, not a sign-off at the end</li>
+        <li>Businesses building food safety systems from the ground up — greenfield sites, startups, rapid scale-ups</li>
+        <li>Operations with systems that technically exist but aren't working the way they should</li>
+        <li>Organisations that need capability embedded in their people, not just documented in a report</li>
+      </ul>
+
+      <p class="who-statement">
+        "Build the process to encompass all stakeholder needs, solve the challenges at the boundaries with the right expertise — it will cost you less and give you more in the build."
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-inner">
+    <p class="section-eyebrow">Get in touch</p>
+    <h2 class="section-title">Let's talk about your project.</h2>
+
+    <div class="contact-grid">
+      <div>
+        <p class="contact-body">
+          Available for contract, part-time, and short-term engagements across food safety, quality, technical projects, and learning and development.
+        </p>
+        <p class="contact-body">
+          Based in Sydney. Working across Australia and ASPAC.
+        </p>
+
+        <div class="contact-detail">
+          <div class="contact-dot"></div>
+          <a href="mailto:tania@tanialane.com">tania@tanialane.com</a>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-dot"></div>
+          <a href="https://www.linkedin.com/in/taniaserovski" target="_blank" rel="noopener">LinkedIn — Tania Serovski</a>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-dot"></div>
+          <span>Sydney, NSW, Australia</span>
+        </div>
+      </div>
+
+      <form class="contact-form" action="mailto:tania@tanialane.com" method="get" enctype="text/plain">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your name">
+          </div>
+          <div class="form-group">
+            <label for="company">Company</label>
+            <input type="text" id="company" name="company" placeholder="Your company">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label for="interest">Area of interest</label>
+          <select id="interest" name="interest">
+            <option value="">Select one...</option>
+            <option>Food safety systems</option>
+            <option>Shelf life / technical project</option>
+            <option>Learning &amp; development</option>
+            <option>Vendor assurance</option>
+            <option>Innovation support</option>
+            <option>Step-in / interim QA</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="body" placeholder="Tell me a little about your project or challenge..."></textarea>
+        </div>
+        <button type="submit" class="form-submit">Send message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p class="footer-name">Tania Serovski — Food Safety &amp; Quality Consulting</p>
+  <p class="footer-note">Sydney, Australia &nbsp;·&nbsp; tania@tanialane.com</p>
+</footer>
+
+</body>
+</html>
